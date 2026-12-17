@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Authentic Encore</title>
+<meta name="description" content="Get in touch with Authentic Encore about advertising, software and creative projects."><meta name="theme-color" content="#ffc400">
+<link rel="canonical" href="https://authenticencore.ca/contact">
+<link rel="stylesheet" href="style.css">
+</head>
+<body><a href="#main" class="skip">Skip to content</a>
+<header class="header">
+  <div class="wrap nav">
+    <a href="index.html" class="logo" aria-label="Authentic Encore home"><span class="logo-art" role="img" aria-label="Authentic Encore crowned A logo"></span></a>
+    <nav aria-label="Main navigation">
+      <a href="local-advertising.html">Local advertising</a><a href="software.html">Software</a><a class="nav-contact" href="contact.html" aria-current="page">Contact <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main"><section class="subhero"><div class="wrap subhero-inner"><p class="eyebrow">GENERAL ENQUIRIES</p><h1>Let's <em>talk.</em></h1><p class="intro">Tell us about your business, project or idea.</p></div><div class="stripe" aria-hidden="true"></div></section>
+<section class="wrap section contact-grid">
+<div class="contact-points"><h2>Great work starts with a good conversation.</h2><ul><li><strong>Easy to work with.</strong><p>Open, straightforward communication without unnecessary jargon.</p></li><li><strong>Local perspective.</strong><p>We understand the communities and businesses we're looking to reach.</p></li><li><strong>Flexible thinking.</strong><p>We approach each project with its own goals and needs in mind.</p></li><li><strong>Creative and practical.</strong><p>We value good ideas that have a purpose, not just ideas that look good.</p></li></ul></div>
+<form class="contact-form" id="enquiry" action="mailto:Authenticencore@gmail.com" method="post" enctype="text/plain">
+<h2>Send an enquiry.</h2><div class="field-row"><label>Your name <input name="name" autocomplete="name" required placeholder="First and last name"></label><label>Business name <input name="business" autocomplete="organization" placeholder="Optional"></label></div>
+<label>Email address <input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label>
+<label>I'm interested in <select name="interest" required><option value="">Select an option</option><option>Local advertising</option><option>Software & games</option><option>General enquiry</option></select></label>
+<label>Your message <textarea name="message" required rows="6" placeholder="Tell us a little about your project..."></textarea></label>
+<button type="submit" class="button black">Continue to email <span aria-hidden="true">↗</span></button><p class="form-note">This opens your email app with your message ready to send. You can also email <a href="mailto:Authenticencore@gmail.com">Authenticencore@gmail.com</a> directly.</p>
+</form></section>
+<script>
+document.getElementById('enquiry').addEventListener('submit',function(event){
+ event.preventDefault();
+ const data=new FormData(this);
+ const subject='Authentic Encore enquiry: '+data.get('interest');
+ const body=['Name: '+data.get('name'),'Business: '+(data.get('business')||'Not provided'),'Email: '+data.get('email'),'Interest: '+data.get('interest'),'','Message:',data.get('message')].join('\n');
+ window.location.href='mailto:Authenticencore@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+});
+</script></main>
+<footer class="footer"><div class="wrap footer-inner"><div><strong>Authentic Encore</strong><p>Ontario, Canada</p></div><a href="mailto:Authenticencore@gmail.com">Authenticencore@gmail.com</a><small>© <span id="year">2026</span> Authentic Encore</small></div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+</body></html>
